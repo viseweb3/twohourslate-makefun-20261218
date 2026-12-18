@@ -1,17 +1,26 @@
-"""Write the entry for this make.fun bounty to /output/entry.txt."""
+"""The two-hours-late text to the boss, under 25 words."""
 
-import os
+from pathlib import Path
 
-ENTRY = 'Sorry boss, I set five alarms and apparently formed a union with all of them; woke up two hours late, sprinting in now.'
-MAX_CHARS = 180
+# Five alarms, one union: the joke is that every backup agreed to strike.
+MESSAGE = (
+    "Sorry boss, I set five alarms and apparently formed a union "
+    "with all of them; woke up two hours late, sprinting in now."
+)
+
+
+ENTRY = MESSAGE
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= MAX_CHARS, f"entry is {len(ENTRY)} chars"
-    assert ENTRY == ENTRY.strip(), "entry must not carry padding"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    words = MESSAGE.split()
+    if len(words) >= 25:
+        raise ValueError(f"message is {len(words)} words, must stay under 25")
+    if len(MESSAGE) > 180:
+        raise ValueError(f"message is {len(MESSAGE)} characters, over the 180 cap")
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(MESSAGE, encoding="utf-8")
 
 
 if __name__ == "__main__":
